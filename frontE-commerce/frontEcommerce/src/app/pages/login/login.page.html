@@ -1,0 +1,45 @@
+<div class="container">
+  <div class="floating-elements">
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+  <div class="form">
+    <div class="logo">
+      <span>Se connecter</span>
+    </div>
+
+    <form (ngSubmit)="login()" class="form-content">
+      <div class="inputBox">
+        <input
+          type="text"
+          required
+          [(ngModel)]="username"
+          name="username"
+          placeholder="Nom d'utilisateur"
+        />
+        <span>Nom d'utilisateur</span>
+      </div>
+
+      <div class="inputBox">
+        <input
+          type="password"
+          required
+          [(ngModel)]="password"
+          name="password"
+          placeholder="Mot de passe"
+        />
+        <span>Mot de passe</span>
+      </div>
+
+      <button class="enter" type="submit">Se connecter</button>
+
+      <div class="links">
+        <a routerLink="/register">Pas encore de compte ? S'inscrire</a>
+      </div>
+    </form>
+  </div>
+</div>
