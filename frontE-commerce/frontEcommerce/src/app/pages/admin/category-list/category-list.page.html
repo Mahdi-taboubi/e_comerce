@@ -1,0 +1,67 @@
+<!-- category-list.page.html -->
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Liste des catégories</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/admin/category-form">
+        <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+        Ajouter
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Message d'erreur -->
+  <div *ngIf="errorMessage" class="error-message">
+    <p class="error-text">{{ errorMessage }}</p> <!-- ✅ Remplacer ion-text par une classe CSS -->
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading">
+    <ion-spinner></ion-spinner> <!-- ✅ Maintenant ion-spinner est importé -->
+    <p>Chargement des catégories...</p>
+  </div>
+
+  <!-- Liste des catégories -->
+  <ion-card *ngIf="!isLoading">
+    <ion-card-content>
+      <ion-grid>
+        <ion-row class="header-row">
+          <ion-col size="4"><strong>Nom</strong></ion-col>
+          <ion-col size="6"><strong>Description</strong></ion-col>
+          <ion-col size="2" class="ion-text-center"><strong>Actions</strong></ion-col>
+        </ion-row>
+
+        <ion-row *ngFor="let category of categories" class="category-row">
+          <ion-col size="4">{{ category.name }}</ion-col>
+          <ion-col size="6">{{ category.description || 'Aucune description' }}</ion-col>
+          <ion-col size="2" class="ion-text-center actions-col">
+            <ion-button 
+              color="tertiary" 
+              size="small" 
+              (click)="editCategory(category.id!)"
+              fill="clear">
+              <ion-icon name="create-outline"></ion-icon>
+            </ion-button>
+
+            <ion-button 
+              color="danger" 
+              size="small" 
+              (click)="deleteCategory(category.id!)"
+              fill="clear">
+              <ion-icon name="trash-outline"></ion-icon>
+            </ion-button>
+          </ion-col>
+        </ion-row>
+
+        <!-- Message si aucune catégorie -->
+        <ion-row *ngIf="categories.length === 0" class="empty-row">
+          <ion-col class="ion-text-center">
+            <p>Aucune catégorie trouvée</p>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

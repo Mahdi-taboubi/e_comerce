@@ -1,0 +1,67 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/admin/category-list"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ isEditing ? 'Modifier la catégorie' : 'Nouvelle catégorie' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ isEditing ? 'Modifier la catégorie' : 'Créer une nouvelle catégorie' }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <!-- Message d'erreur -->
+      <div *ngIf="errorMessage" class="error-message">
+        <ion-text color="danger">{{ errorMessage }}</ion-text>
+      </div>
+
+      <form (ngSubmit)="onSubmit()" #categoryForm="ngForm">
+        <ion-item>
+          <ion-label position="stacked">Nom *</ion-label>
+          <ion-input 
+            [(ngModel)]="category.name" 
+            name="name" 
+            required
+            [disabled]="isLoading"
+            placeholder="Entrez le nom de la catégorie">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Description</ion-label>
+          <ion-textarea 
+            [(ngModel)]="category.description" 
+            name="description"
+            [disabled]="isLoading"
+            placeholder="Description de la catégorie (optionnel)"
+            rows="4">
+          </ion-textarea>
+        </ion-item>
+
+        <div class="form-actions">
+          <ion-button 
+            type="submit" 
+            color="primary" 
+            [disabled]="!category.name.trim() || isLoading"
+            expand="block">
+            <ion-spinner *ngIf="isLoading" slot="start"></ion-spinner>
+            {{ isEditing ? 'Modifier' : 'Créer' }}
+          </ion-button>
+          
+          <ion-button 
+            routerLink="/admin/category-list" 
+            fill="outline" 
+            color="medium"
+            [disabled]="isLoading"
+            expand="block">
+            Annuler
+          </ion-button>
+        </div>
+      </form>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

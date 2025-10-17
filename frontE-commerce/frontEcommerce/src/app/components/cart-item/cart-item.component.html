@@ -1,0 +1,29 @@
+<ion-item class="cart-item">
+  <ion-thumbnail slot="start">
+    <img
+      *ngIf="item?.product?.image"
+      [src]="item.product.image.startsWith('http') ? item.product.image : 'http://127.0.0.1:8000' + item.product.image"
+      alt="{{ item.product.name }}"
+    />
+  </ion-thumbnail>
+
+  <ion-label>
+    <h2>{{ item.product.name }}</h2>
+    <p>{{ item.product.price | currency:'TND' }}</p>
+    <p class="subtotal">Sous-total : {{ item.subtotal | currency:'TND' }}</p>
+  </ion-label>
+
+  <ion-buttons slot="end">
+    <ion-button fill="outline" size="small" color="medium" (click)="decreaseQuantity()">
+      <ion-icon name="remove-outline"></ion-icon>
+    </ion-button>
+    <ion-text>{{ item.quantity }}</ion-text>
+    <ion-button fill="outline" size="small" color="primary" (click)="increaseQuantity()">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-button>
+
+    <ion-button color="danger" size="small" (click)="deleteItem()">
+      <ion-icon name="trash-outline"></ion-icon>
+    </ion-button>
+  </ion-buttons>
+</ion-item>
