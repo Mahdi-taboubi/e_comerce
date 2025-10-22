@@ -10,6 +10,9 @@ from .views import (
     CartView,
     AddToCartView,
     UpdateCartItemView,
+    PublicCategoryListView,
+    PublicCategoryDetailView
+
 )
 
 urlpatterns = [
@@ -27,4 +30,11 @@ urlpatterns = [
     path("cart/", CartView.as_view(), name="cart"),
     path("cart/add/", AddToCartView.as_view(), name="add-to-cart"),
     path("cart/items/<int:pk>/", UpdateCartItemView.as_view(), name="update-cart-item"),
+
+
+
+    # Client - Public
+    path("public/categories/", PublicCategoryListView.as_view(), name="public-category-list"),
+    path("public/categories/<int:pk>/", PublicCategoryDetailView.as_view(), name="public-category-detail"),
+
 ]

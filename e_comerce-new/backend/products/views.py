@@ -50,13 +50,41 @@ class ProductRetrieveUpdateDestroyView(RetrieveUpdateDestroyAPIView):
     authentication_classes = [JWTAuthentication]
 
 # Client Views
+#class ProductListView(ListCreateAPIView):
+    #queryset = Product.objects.filter(stock__gt=0)
+    #serializer_class = ProductSerializer
+    #permission_classes = [AllowAny]
+
+    #def post(self, request, *args, **kwargs):
+        #return Response({"detail": "Only admins can create products."}, status=status.HTTP_403_FORBIDDEN)
+
 class ProductListView(ListCreateAPIView):
-    queryset = Product.objects.filter(stock__gt=0)
     serializer_class = ProductSerializer
     permission_classes = [AllowAny]
 
+    def get_queryset(self):
+        queryset = Product.objects.filter(stock__gt=0)
+        
+        category_id = self.request.query_params.get('category', None)
+        category_name = self.request.query_params.get('category_name', None)
+
+        print("🔍 Filtrage reçu :", category_id, category_name)
+
+        if category_id:
+            try:
+                queryset = queryset.filter(category__id=int(category_id))
+            except ValueError:
+                queryset = queryset.none()
+
+        if category_name:
+            queryset = queryset.filter(category__name__icontains=category_name)
+
+        return queryset
+
     def post(self, request, *args, **kwargs):
-        return Response({"detail": "Only admins can create products."}, status=status.HTTP_403_FORBIDDEN)
+        return Response({"detail": "Only admins can create products."},
+                        status=status.HTTP_403_FORBIDDEN)
+
 
 class ProductDetailView(RetrieveUpdateDestroyAPIView):
     queryset = Product.objects.all()
@@ -145,3 +173,47 @@ class UpdateCartItemView(GenericAPIView):
         if guest_id:
             response_data["guest_id"] = guest_id
         return Response(response_data)
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#  Public Category Views
+class PublicCategoryListView(ListCreateAPIView):
+    queryset = Category.objects.all()
+    serializer_class = CategorySerializer
+    permission_classes = [AllowAny]
+
+    def post(self, request, *args, **kwargs):
+        return Response({"detail": "Only admins can create categories."}, status=status.HTTP_403_FORBIDDEN)
+
+
+class PublicCategoryDetailView(RetrieveUpdateDestroyAPIView):
+    queryset = Category.objects.all()
+    serializer_class = CategorySerializer
+    permission_classes = [AllowAny]
+
+    def patch(self, request, *args, **kwargs):
+        return Response({"detail": "Only admins can update categories."}, status=status.HTTP_403_FORBIDDEN)
+
+    def delete(self, request, *args, **kwargs):
+        return Response({"detail": "Only admins can delete categories."}, status=status.HTTP_403_FORBIDDEN)
