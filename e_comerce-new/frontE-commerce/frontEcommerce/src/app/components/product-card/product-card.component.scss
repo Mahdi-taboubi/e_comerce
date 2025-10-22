@@ -1,0 +1,39 @@
+.product-card {
+  margin: 10px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+
+  ion-card-header {
+    text-align: center;
+  }
+
+  ion-card-title {
+    font-weight: 600;
+    color: #1e88e5;
+  }
+
+  ion-card-subtitle {
+    color: #388e3c;
+    font-size: 1.1rem;
+  }
+
+  img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+
+  .truncate {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  ion-button {
+    font-size: 0.9rem;
+    --border-radius: 10px;
+  }
+}

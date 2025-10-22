@@ -1,0 +1,72 @@
+<app-header></app-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <section class="shop-header">
+    <h1>Boutique</h1>
+    <p>Découvrez tous nos produits disponibles 🔥</p>
+
+    <!-- Sélecteur de catégorie -->
+    <div class="category-filter">
+      <ion-chip
+        *ngFor="let cat of categories"
+        (click)="filterByCategory(cat.name)"
+        [color]="selectedCategory === cat.name ? 'primary' : 'medium'">
+        {{ cat.name }}
+      </ion-chip>
+    </div>
+  </section>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-spinner">
+    <ion-spinner></ion-spinner>
+    <p>Chargement des produits...</p>
+  </div>
+
+  <!-- Aucun produit -->
+  <div *ngIf="!isLoading && filteredProducts.length === 0" class="empty-state">
+    <ion-icon name="cube-outline" size="large"></ion-icon>
+    <h3>Aucun produit trouvé</h3>
+  </div>
+
+  <!-- Liste produits -->
+  <ion-grid *ngIf="!isLoading && filteredProducts.length > 0">
+    <ion-row>
+      <ion-col size="12" size-md="6" size-lg="4" *ngFor="let product of filteredProducts">
+        <ion-card class="product-card" (click)="goToProductDetail(product.id)">
+          <img [src]="product.image" [alt]="product.name" (error)="product.image='assets/img/no-image.png'"/>
+          <ion-card-header>
+            <ion-card-title>{{ product.name }}</ion-card-title>
+            <ion-card-subtitle>{{ product.price | currency:'EUR' }}</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            <div class="product-meta">
+              <ion-chip [color]="product.inStock ? 'success' : 'danger'">
+                {{ product.inStock ? 'En stock' : 'Rupture' }}
+              </ion-chip>
+              <div class="rating">
+                <ion-icon *ngFor="let star of getStars(product.rating)"
+                          [name]="star <= product.rating ? 'star' : 'star-outline'"
+                          [color]="star <= product.rating ? 'warning' : 'medium'">
+                </ion-icon>
+              </div>
+            </div>
+
+            <p>{{ product.description | slice:0:100 }}{{ product.description.length > 100 ? '...' : '' }}</p>
+
+            <div class="card-actions">
+              <ion-button fill="solid" color="primary" (click)="addToCart(product)" [disabled]="!product.inStock">
+                <ion-icon slot="start" name="cart"></ion-icon>
+                {{ product.inStock ? 'Ajouter' : 'Rupture' }}
+              </ion-button>
+              <ion-button fill="outline" color="medium">
+                <ion-icon slot="icon-only" name="heart"></ion-icon>
+              </ion-button>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <app-footer></app-footer>
+</ion-content>

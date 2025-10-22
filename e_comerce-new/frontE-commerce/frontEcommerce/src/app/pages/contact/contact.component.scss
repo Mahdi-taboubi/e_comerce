@@ -1,0 +1,100 @@
+.test{
+  margin-top: 4rem;
+  margin-bottom: 2rem;
+}
+.contact-page {
+  margin-top: 5rem;
+  --background: linear-gradient(135deg, #fffff 0%, #ff9a9e 100%);
+  background: var(--background);
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1rem;
+
+  .contact-container {
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(90deg, #ff9a9e, #a1c4fd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  p {
+    color: #555;
+    font-size: 1rem;
+    margin-bottom: 1.8rem;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    text-align: left;
+  }
+
+  ion-input,
+  ion-textarea {
+    --background: #f8f9fc;
+    --border-radius: 10px;
+    --padding-start: 1rem;
+    --padding-end: 1rem;
+    --highlight-color-focused: #a1c4fd;
+    font-size: 1rem;
+    border: 1px solid #e5e7eb;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+    &:focus-within {
+      border-color: #a1c4fd;
+      box-shadow: 0 0 0 3px rgba(161, 196, 253, 0.3);
+    }
+  }
+
+  ion-button {
+    --background: linear-gradient(90deg, #ff9a9e, #a1c4fd);
+    --border-radius: 12px;
+    --color: white;
+    --padding-top: 1rem;
+    --padding-bottom: 1rem;
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-top: 1rem;
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: scale(1.03);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .contact-container {
+      padding: 1.5rem;
+    }
+
+    h1 {
+      font-size: 1.7rem;
+    }
+
+    p {
+      font-size: 0.9rem;
+    }
+  }
+}

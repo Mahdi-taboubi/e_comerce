@@ -1,0 +1,241 @@
+<!-- product-list.page.html -->
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <!-- ✅ CORRECTION : Utiliser la bonne route -->
+      <ion-button routerLink="/admin-dashboard" fill="clear">
+        <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Gestion des Produits</ion-title>
+    <ion-buttons slot="end">
+      <!-- ✅ CORRECTION : Utiliser la bonne route pour nouveau produit -->
+      <ion-button routerLink="/admin/product-form" color="light">
+        <ion-icon slot="start" name="add"></ion-icon>
+        Nouveau Produit
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="page-container">
+    <!-- Cartes de statistiques -->
+    <ion-grid class="stats-grid">
+      <ion-row>
+        <ion-col size="12" size-sm="6" size-md="3">
+          <ion-card color="primary" class="stat-card">
+            <ion-card-content>
+              <div class="stat-content">
+                <ion-icon name="bag" size="large"></ion-icon>
+                <div class="stat-info">
+                  <h2>{{ totalProducts }}</h2>
+                  <p>Total Produits</p>
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        
+        <ion-col size="12" size-sm="6" size-md="3">
+          <ion-card color="success" class="stat-card">
+            <ion-card-content>
+              <div class="stat-content">
+                <ion-icon name="checkmark-circle" size="large"></ion-icon>
+                <div class="stat-info">
+                  <h2>{{ inStockProducts }}</h2>
+                  <p>En Stock</p>
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        
+        <ion-col size="12" size-sm="6" size-md="3">
+          <ion-card color="warning" class="stat-card">
+            <ion-card-content>
+              <div class="stat-content">
+                <ion-icon name="alert-circle" size="large"></ion-icon>
+                <div class="stat-info">
+                  <h2>{{ lowStockProducts }}</h2>
+                  <p>Stock Faible</p>
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        
+        <ion-col size="12" size-sm="6" size-md="3">
+          <ion-card color="danger" class="stat-card">
+            <ion-card-content>
+              <div class="stat-content">
+                <ion-icon name="close-circle" size="large"></ion-icon>
+                <div class="stat-info">
+                  <h2>{{ outOfStockProducts }}</h2>
+                  <p>Rupture</p>
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <!-- Barre de recherche et actions -->
+    <ion-card class="search-card">
+      <ion-card-content>
+        <div class="search-container">
+          <ion-searchbar
+            placeholder="Rechercher un produit par nom, description ou catégorie..."
+            [debounce]="500"
+            (ionInput)="searchProducts($event)"
+            class="search-bar">
+          </ion-searchbar>
+          
+          <ion-button 
+            (click)="refreshProducts()" 
+            fill="outline" 
+            color="medium"
+            class="refresh-button">
+            <ion-icon slot="icon-only" name="refresh"></ion-icon>
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Liste des produits -->
+    <ion-card class="products-card">
+      <ion-card-header>
+        <ion-card-title>Liste des Produits</ion-card-title>
+        <ion-card-subtitle>
+          {{ filteredProducts.length }} produit(s) trouvé(s)
+          <span *ngIf="searchTerm"> pour "{{ searchTerm }}"</span>
+        </ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <!-- Loading State -->
+        <div *ngIf="isLoading" class="loading-container">
+          <ion-spinner name="crescent"></ion-spinner>
+          <p>Chargement des produits...</p>
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="!isLoading && filteredProducts.length === 0" class="empty-state">
+          <ion-icon name="search-outline" size="large"></ion-icon>
+          <h3>Aucun produit trouvé</h3>
+          <p *ngIf="searchTerm">Aucun résultat pour "{{ searchTerm }}"</p>
+          <p *ngIf="!searchTerm">Aucun produit dans votre inventaire</p>
+          <!-- ✅ CORRECTION : Utiliser la bonne route -->
+          <ion-button 
+            *ngIf="!searchTerm" 
+            routerLink="/admin/product-form" 
+            color="primary"
+            class="empty-action">
+            <ion-icon slot="start" name="add"></ion-icon>
+            Ajouter votre premier produit
+          </ion-button>
+        </div>
+
+        <!-- Liste des produits -->
+        <div *ngIf="!isLoading && filteredProducts.length > 0" class="products-grid">
+          <ion-grid>
+            <ion-row>
+              <ion-col 
+                size="12" 
+                size-sm="6" 
+                size-lg="4" 
+                *ngFor="let product of filteredProducts"
+                class="product-col">
+                <ion-card class="product-card">
+                  <!-- Image du produit -->
+                  <div class="product-image-container">
+                    <img 
+                      [src]="getImageUrl(product.image)" 
+                      [alt]="product.name"
+                      class="product-image"
+                      (error)="product.image = ''"
+                    />
+                    <ion-badge 
+                      class="stock-badge"
+                      [color]="getStockColor(product.stock)">
+                      {{ getStockText(product.stock) }}
+                    </ion-badge>
+                  </div>
+
+                  <ion-card-header class="product-header">
+                    <ion-card-title class="product-name">
+                      {{ product.name }}
+                    </ion-card-title>
+                    <ion-card-subtitle class="product-category">
+                      {{ getCategoryName(product.category) }}
+                    </ion-card-subtitle>
+                  </ion-card-header>
+
+                  <ion-card-content class="product-content">
+                    <p class="product-description">
+                      {{ product.description | slice:0:120 }}{{ product.description.length > 120 ? '...' : '' }}
+                    </p>
+                    
+                    <div class="product-price">
+                      <strong>{{ product.price | currency:'EUR' }}</strong>
+                    </div>
+
+                    <div class="product-actions">
+                      <ion-button 
+                        fill="clear" 
+                        color="primary" 
+                        size="small"
+                        (click)="viewProduct(product.id)"
+                        title="Voir le produit">
+                        <ion-icon slot="icon-only" name="eye"></ion-icon>
+                      </ion-button>
+                      
+                      <!-- ✅ CORRECTION : Utiliser la bonne route pour l'édition -->
+                      <ion-button 
+                        fill="clear" 
+                        color="warning" 
+                        size="small"
+                        [routerLink]="['/admin/product-form', product.id]"
+                        title="Modifier le produit">
+                        <ion-icon slot="icon-only" name="create"></ion-icon>
+                      </ion-button>
+                      
+                      <ion-button 
+                        fill="clear" 
+                        color="danger" 
+                        size="small"
+                        (click)="confirmDelete(product.id, product.name)"
+                        title="Supprimer le produit">
+                        <ion-icon slot="icon-only" name="trash"></ion-icon>
+                      </ion-button>
+                    </div>
+                  </ion-card-content>
+                </ion-card>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Alert de confirmation de suppression -->
+  <ion-alert
+    [isOpen]="deleteProductId !== null"
+    header="Confirmer la suppression"
+    [message]="'Êtes-vous sûr de vouloir supprimer le produit &quot;' + deleteProductName + '&quot; ? Cette action est irréversible.'"
+    [buttons]="alertButtons"
+    (didDismiss)="deleteProductId = null; $event.detail.role === 'confirm' && deleteProduct()">
+  </ion-alert>
+
+  <!-- Toast pour les notifications -->
+  <ion-toast
+    [isOpen]="showToast"
+    [message]="toastMessage"
+    [color]="toastColor"
+    [duration]="4000"
+    position="top"
+    (didDismiss)="showToast = false">
+  </ion-toast>
+</ion-content>

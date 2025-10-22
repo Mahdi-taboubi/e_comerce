@@ -1,0 +1,215 @@
+<!-- home.page.html -->
+<app-header></app-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="hero-content">
+      <h1>Bienvenue sur MyEcommerce !</h1>
+      <p>Découvrez nos produits exclusifs et profitez de nos offres spéciales 🚀</p>
+      <ion-button routerLink="/shop" size="large" class="shop-btn">
+        Découvrir Nos Produits
+      </ion-button>
+    </div>
+  </div>
+
+  <section class="featured-section">
+    <h2>Produits les plus populaires</h2>
+
+    <div *ngIf="isLoading" class="loading-spinner">
+      <ion-spinner></ion-spinner>
+      <p>Chargement des produits...</p>
+    </div>
+
+    <div *ngIf="!isLoading && featuredProducts.length > 0" class="featured-carousel-wrapper">
+      <button class="carousel-btn prev" (click)="scrollCarousel(-1)">&#10094;</button>
+      
+      <div class="featured-carousel" #carousel>
+        <ion-card *ngFor="let product of featuredProducts" class="featured-card">
+          <img
+            [src]="product.image"
+            [alt]="product.name"
+            (error)="product.image = 'assets/img/no-image.png'"
+          />
+          <ion-card-header>
+            <ion-card-title>{{ product.name }}</ion-card-title>
+           <ion-card-subtitle>{{ product.price | currency:'TND':'symbol' }}</ion-card-subtitle>
+
+          </ion-card-header>
+          <ion-card-content>
+            <div class="rating">
+              <ion-icon *ngFor="let star of getStars(product.rating)"
+                        [name]="star <= product.rating ? 'star' : 'star-outline'"
+                        [color]="star <= product.rating ? 'warning' : 'medium'"></ion-icon>
+              <span>({{ product.rating }})</span>
+            </div>
+            <p>{{ product.description | slice:0:100 }}{{ product.description.length > 100 ? '...' : '' }}</p>
+            <ion-button expand="block" (click)="addToCart(product)">
+              <ion-icon slot="start" name="cart"></ion-icon>
+              Ajouter au panier
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+      </div>
+
+      <button class="carousel-btn next" (click)="scrollCarousel(1)">&#10095;</button>
+    </div>
+  </section>
+
+  <!-- Produits en vedette 
+  <section class="featured-section">
+    <h2>Produits les plus populaires</h2>
+    
+    <div *ngIf="isLoading" class="loading-spinner">
+      <ion-spinner></ion-spinner>
+      <p>Chargement des produits...</p>
+    </div>
+
+    <div *ngIf="!isLoading && featuredProducts.length === 0" class="empty-state">
+      <ion-icon name="cube-outline" size="large"></ion-icon>
+      <h3>Aucun produit en vedette</h3>
+      <p>Revenez bientôt pour découvrir nos nouveautés !</p>
+    </div>
+
+    <div *ngIf="!isLoading && featuredProducts.length > 0" class="featured-grid">
+      <ion-card *ngFor="let product of featuredProducts" class="featured-card">
+        
+        <img 
+          [src]="product.image" 
+          [alt]="product.name" 
+          (error)="product.image = 'assets/img/no-image.png'"
+        />
+        <ion-card-header>
+          <ion-card-title>{{ product.name }}</ion-card-title>
+          <ion-card-subtitle>{{ product.price | currency:'EUR' }}</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="rating">
+            <ion-icon 
+              *ngFor="let star of getStars(product.rating)" 
+              [name]="star <= product.rating ? 'star' : 'star-outline'"
+              [color]="star <= product.rating ? 'warning' : 'medium'">
+            </ion-icon>
+            <span>({{ product.rating }})</span>
+          </div>
+          <p>{{ product.description | slice:0:100 }}{{ product.description.length > 100 ? '...' : '' }}</p>
+          <ion-button 
+            expand="block" 
+            (click)="addToCart(product)"
+            [disabled]="!product.inStock">
+            <ion-icon slot="start" name="cart"></ion-icon>
+            {{ product.inStock ? 'Ajouter au panier' : 'Rupture de stock' }}
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </section>
+  -->
+
+  <!-- Tous les produits -->
+  <section class="products-section">
+  <!-- <h2>Nos Produits ({{ products.length }})</h2> -->
+      
+    <h2>Visite Rapide</h2>
+
+    <div *ngIf="isLoading" class="loading-spinner">
+      <ion-spinner></ion-spinner>
+      <p>Chargement des produits...</p>
+    </div>
+
+    <div *ngIf="!isLoading && products.length === 0" class="empty-state">
+      <ion-icon name="search-outline" size="large"></ion-icon>
+      <h3>Aucun produit disponible</h3>
+      <p>Notre catalogue est en cours de préparation.</p>
+    </div>
+
+    <ion-grid *ngIf="!isLoading && products.length > 0">
+      <ion-row>
+        <ion-col size="12" size-md="6" size-lg="4" *ngFor="let product of products">
+          <ion-card class="product-card">
+            <!-- ✅ CORRECTION: Image avec fallback -->
+            <img 
+              [src]="product.image" 
+              [alt]="product.name"
+              (error)="product.image = 'assets/img/no-image.png'"
+            />
+            <ion-card-header>
+              <ion-card-title>{{ product.name }}</ion-card-title>
+             <ion-card-subtitle>{{ product.price | currency:'TND':'symbol' }}</ion-card-subtitle>
+
+            </ion-card-header>
+            <ion-card-content>
+              <div class="product-meta">
+                <ion-chip [color]="product.inStock ? 'success' : 'danger'">
+                  {{ product.inStock ? 'En stock' : 'Rupture' }}
+                </ion-chip>
+                <div class="rating">
+                  <ion-icon 
+                    *ngFor="let star of getStars(product.rating)" 
+                    [name]="star <= product.rating ? 'star' : 'star-outline'"
+                    [color]="star <= product.rating ? 'warning' : 'medium'">
+                  </ion-icon>
+                </div>
+              </div>
+              <p class="product-description">
+                {{ product.description | slice:0:100 }}{{ product.description.length > 100 ? '...' : '' }}
+              </p>
+              <div class="card-actions">
+                <ion-button 
+                  fill="solid" 
+                  color="primary" 
+                  (click)="addToCart(product)"
+                  [disabled]="!product.inStock">
+                  <ion-icon slot="start" name="cart"></ion-icon>
+                  {{ product.inStock ? 'Ajouter' : 'Rupture' }}
+                </ion-button>
+                <ion-button fill="outline" color="medium">
+                  <ion-icon slot="icon-only" name="heart"></ion-icon>
+                </ion-button>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </section>
+
+  <section class="contact-section">
+    <h2>Contactez Nous</h2>
+    <div class="contact-icons">
+      <a href="https://m.me/tonPageFacebook" target="_blank" aria-label="Messenger">
+        <ion-icon name="logo-facebook" class="messenger-icon"></ion-icon>
+      </a>
+      <a href="https://wa.me/tonNumeroWhatsApp" target="_blank" aria-label="WhatsApp">
+        <ion-icon name="logo-whatsapp" class="whatsapp-icon"></ion-icon>
+      </a>
+      <a href="https://wa.me/tonNumeroWhatsApp" target="_blank" aria-label="WhatsApp">
+        <ion-icon name="logo-instagram" class="instagram-icon"></ion-icon>
+      </a>
+    </div>
+  </section>
+
+<!-- Section Nos Services -->
+  <section class="services-section">
+    <h2>Nos Services</h2>
+    <div class="services-grid">
+      <div class="service-item">
+        <ion-icon name="happy-outline" class="service-icon"></ion-icon>
+        <p>Satisfait ou remboursé</p>
+      </div>
+      <div class="service-item">
+        <ion-icon name="cash-outline" class="service-icon"></ion-icon>
+        <p>Paiement à la livraison</p>
+      </div>
+      <div class="service-item">
+        <ion-icon name="rocket-outline" class="service-icon"></ion-icon>
+        <p>Livraison rapide en 48h</p>
+      </div>
+    </div>
+  </section>
+
+
+  <app-footer></app-footer>
+
+</ion-content>
+

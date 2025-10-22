@@ -1,0 +1,44 @@
+<div class="footer">
+  <div class="footer-content">
+    <!-- Bloc gauche -->
+    <div class="footer-left">
+      <h3>MyEcommerce</h3>
+      <p>Votre boutique en ligne préférée 💫</p>
+    </div>
+
+    <!-- Bloc centre -->
+    <div class="footer-center">
+      <a routerLink="/shop">Produits</a>
+      <a routerLink="/contact">Contact</a>
+      <a routerLink="/contact">Nos Boutiques</a>
+
+    </div>
+
+    <!-- Bloc newsletter -->
+    <div class="footer-newsletter">
+      <h4>S'inscrire aux newsletters</h4>
+      <p>Inscrivez-vous à la newsletter MyEcommerce</p>
+      <div class="test">
+        <form  (submit)="subscribeToNewsletter($event)">
+          <input
+            type="email"
+            placeholder="Saisissez votre email"
+            [(ngModel)]="email"
+            name="email"
+            required
+          />
+          <button type="submit">Souscrire</button>
+      </form>
+
+      </div>
+      
+    </div>
+
+    <!-- Bloc droit -->
+    
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; {{ currentYear }} MyEcommerce. Tous droits réservés.</p>
+  </div>
+</div>

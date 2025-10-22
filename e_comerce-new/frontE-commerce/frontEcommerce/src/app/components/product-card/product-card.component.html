@@ -1,0 +1,27 @@
+<ion-card class="product-card">
+  <img
+    *ngIf="product?.image"
+    [src]="product.image.startsWith('http') ? product.image : 'http://127.0.0.1:8000' + product.image"
+    alt="{{ product.name }}"
+  />
+
+  <ion-card-header>
+    <ion-card-title>{{ product.name }}</ion-card-title>
+    <ion-card-subtitle>{{ product.price | currency: 'TND' }}</ion-card-subtitle>
+  </ion-card-header>
+
+  <ion-card-content>
+    <p class="truncate">{{ product.description }}</p>
+  </ion-card-content>
+
+  <ion-row class="ion-justify-content-between ion-padding">
+    <ion-button fill="outline" color="primary" (click)="onViewDetails()">
+      Détails
+    </ion-button>
+
+    <ion-button fill="solid" color="success" (click)="onAddToCart()">
+      <ion-icon name="cart-outline" slot="start"></ion-icon>
+      Ajouter
+    </ion-button>
+  </ion-row>
+</ion-card>

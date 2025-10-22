@@ -1,0 +1,50 @@
+// category-list.page.scss
+.header-row {
+  background: var(--ion-color-light);
+  font-weight: bold;
+  border-bottom: 2px solid var(--ion-color-medium);
+}
+
+.category-row {
+  border-bottom: 1px solid var(--ion-color-light-shade);
+  padding: 8px 0;
+
+  &:hover {
+    background: var(--ion-color-light-tint);
+  }
+}
+
+.actions-col {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.empty-row {
+  padding: 40px 0;
+  color: var(--ion-color-medium);
+}
+
+.loading {
+  text-align: center;
+  padding: 40px 0;
+  
+  ion-spinner {
+    margin-bottom: 16px;
+  }
+}
+
+.error-message {
+  background: var(--ion-color-danger-tint);
+  border: 1px solid var(--ion-color-danger);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.error-text {
+  margin: 0;
+  color: var(--ion-color-danger);
+  font-weight: 500;
+}

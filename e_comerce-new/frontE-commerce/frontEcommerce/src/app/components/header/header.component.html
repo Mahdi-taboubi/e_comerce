@@ -1,0 +1,23 @@
+
+import { Component } from '@angular/core';
+import { IonicModule } from '@ionic/angular';
+import { RouterModule } from '@angular/router';
+
+@Component({
+  selector: 'app-header',
+  standalone: true,
+  imports: [IonicModule, RouterModule],
+  template: `
+    <ion-header [translucent]="true">
+      <ion-toolbar color="primary">
+        <ion-title>MyEcommerce</ion-title>
+        <ion-buttons slot="end">
+          <ion-button routerLink="/login">Login</ion-button>
+          <ion-button routerLink="/register">Register</ion-button>
+          <ion-button routerLink="/cart">Cart</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+  `,
+})
+export class HeaderComponent {}

@@ -1,0 +1,61 @@
+<app-header></app-header>
+
+<ion-content class="ion-padding">
+  <div *ngIf="isLoading" class="ion-text-center">
+    <ion-spinner></ion-spinner>
+    <p>Chargement du produit...</p>
+  </div>
+
+  <div *ngIf="!isLoading && product" class="product-detail">
+    <ion-card>
+      <!-- Section Image avec bouton caméra amélioré -->
+      <div class="image-section">
+        <img 
+          [src]="getImageUrl(product.image)" 
+          [alt]="product.name" 
+          (error)="product.image='assets/img/no-image.png'" 
+          class="product-image"
+        />
+        
+        <!-- Overlay pour améliorer l'UX -->
+        <div class="image-overlay" (click)="presentActionSheet()">
+          <ion-icon name="camera" class="overlay-icon"></ion-icon>
+          <span class="overlay-text">Changer l'image</span>
+        </div>
+
+        <!-- Bouton FAB toujours visible -->
+        <ion-fab vertical="top" horizontal="end" slot="fixed">
+          <ion-fab-button (click)="presentActionSheet()" [disabled]="isTakingPicture">
+            <ion-icon [name]="isTakingPicture ? 'camera-outline' : 'camera'"></ion-icon>
+          </ion-fab-button>
+        </ion-fab>
+      </div>
+
+      <ion-card-header>
+        <ion-card-title>{{ product.name }}</ion-card-title>
+        <ion-card-subtitle>{{ product.price }} DT</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p>{{ product.description }}</p>
+
+        <!-- Statut stock -->
+        <ion-chip [color]="product.stock > 0 ? 'success' : 'danger'">
+          {{ product.stock > 0 ? 'En stock' : 'Rupture' }}
+        </ion-chip>
+
+        <!-- Bouton ajouter uniquement si en stock -->
+        <ion-button 
+          *ngIf="product.stock > 0" 
+          fill="solid" 
+          color="primary" 
+          (click)="addToCart(product)">
+          <ion-icon slot="start" name="cart"></ion-icon>
+          Ajouter au panier
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <app-footer></app-footer>
+</ion-content>

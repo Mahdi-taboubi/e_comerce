@@ -1,0 +1,229 @@
+// product-list.page.scss
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+// Cartes de statistiques
+.stats-grid {
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  ion-card-content {
+    padding: 16px;
+  }
+}
+
+.stat-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  
+  ion-icon {
+    opacity: 0.8;
+  }
+}
+
+.stat-info {
+  h2 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--ion-color-dark);
+  }
+  
+  p {
+    margin: 4px 0 0 0;
+    color: var(--ion-color-medium);
+    font-size: 0.9rem;
+  }
+}
+
+// Barre de recherche
+.search-card {
+  margin-bottom: 24px;
+}
+
+.search-container {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.search-bar {
+  flex: 1;
+  padding: 0;
+}
+
+.refresh-button {
+  --border-radius: 8px;
+}
+
+// Carte des produits
+.products-card {
+  margin-bottom: 24px;
+}
+
+// États de chargement et vide
+.loading-container {
+  text-align: center;
+  padding: 60px 20px;
+  
+  ion-spinner {
+    margin-bottom: 16px;
+    --color: var(--ion-color-primary);
+  }
+  
+  p {
+    color: var(--ion-color-medium);
+    margin: 0;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--ion-color-medium);
+  
+  ion-icon {
+    margin-bottom: 16px;
+    opacity: 0.5;
+    font-size: 4rem;
+  }
+  
+  h3 {
+    margin-bottom: 8px;
+    color: var(--ion-color-dark);
+    font-size: 1.5rem;
+  }
+  
+  p {
+    margin-bottom: 24px;
+    font-size: 1.1rem;
+  }
+}
+
+.empty-action {
+  margin-top: 16px;
+}
+
+// Grille des produits
+.products-grid {
+  .product-col {
+    padding: 8px;
+  }
+}
+
+.product-card {
+  height: 100%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.product-image-container {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stock-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-weight: 600;
+}
+
+.product-header {
+  padding-bottom: 8px;
+}
+
+.product-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.product-category {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.product-content {
+  padding-top: 0;
+}
+
+.product-description {
+  color: var(--ion-color-medium);
+  line-height: 1.4;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.product-price {
+  margin-bottom: 16px;
+  
+  strong {
+    font-size: 1.2rem;
+    color: var(--ion-color-primary);
+  }
+}
+
+.product-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--ion-color-light-shade);
+  padding-top: 12px;
+  
+  ion-button {
+    --padding-start: 8px;
+    --padding-end: 8px;
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .search-container {
+    flex-direction: column;
+    
+    .search-bar {
+      width: 100%;
+    }
+    
+    .refresh-button {
+      align-self: flex-end;
+    }
+  }
+  
+  .stat-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+  
+  .product-actions {
+    justify-content: space-around;
+  }
+}
+
+@media (max-width: 576px) {
+  .page-container {
+    padding: 8px;
+  }
+  
+  .product-col {
+    padding: 4px;
+  }
+}

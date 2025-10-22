@@ -1,0 +1,210 @@
+<!-- product-form.page.html -->
+<app-header></app-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="form-container">
+    <!-- En-tête -->
+    <div class="page-header">
+      <ion-button routerLink="/admin/product-list" fill="clear" color="medium">
+        <ion-icon slot="start" name="arrow-back"></ion-icon>
+        Retour
+      </ion-button>
+      <h1>{{ isEditing ? 'Modifier le Produit' : 'Nouveau Produit' }}</h1>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading && isEditing" class="loading-container">
+      <ion-spinner></ion-spinner>
+      <p>Chargement du produit...</p>
+    </div>
+
+    <!-- Formulaire -->
+    <ion-card *ngIf="!isLoading || !isEditing">
+      <ion-card-header>
+        <ion-card-title>
+          {{ isEditing ? 'Modifier ' + product.name : 'Créer un nouveau produit' }}
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form (ngSubmit)="onSubmit()" enctype="multipart/form-data">
+          <ion-grid>
+
+            <!-- 🟢 1ère ligne : infos produit + image -->
+            <ion-row>
+              <!-- Infos produit -->
+              <ion-col size="12" size-lg="8">
+                <!-- Nom -->
+                <ion-item>
+                  <ion-label position="stacked">Nom du produit *</ion-label>
+                  <ion-input
+                    type="text"
+                    [(ngModel)]="product.name"
+                    name="name"
+                    placeholder="Ex: Smartphone Android"
+                    required>
+                  </ion-input>
+                </ion-item>
+
+                <!-- Description -->
+                <ion-item>
+                  <ion-label position="stacked">Description *</ion-label>
+                  <ion-textarea
+                    [(ngModel)]="product.description"
+                    name="description"
+                    placeholder="Décrivez votre produit..."
+                    rows="4"
+                    required>
+                  </ion-textarea>
+                </ion-item>
+
+                <!-- Prix et Stock -->
+                <ion-row>
+                  <ion-col size="12" size-sm="6">
+                    <ion-item>
+                      <ion-label position="stacked">Prix (Dt) *</ion-label>
+                      <ion-input
+                        type="number"
+                        [(ngModel)]="product.price"
+                        name="price"
+                        placeholder="0.00"
+                        min="0"
+                        step="0.01"
+                        required>
+                      </ion-input>
+                    </ion-item>
+                  </ion-col>
+
+                  <ion-col size="12" size-sm="6">
+                    <ion-item>
+                      <ion-label position="stacked">Stock *</ion-label>
+                      <ion-input
+                        type="number"
+                        [(ngModel)]="product.stock"
+                        name="stock"
+                        placeholder="0"
+                        min="0"
+                        required>
+                      </ion-input>
+                    </ion-item>
+                  </ion-col>
+                </ion-row>
+
+                <!-- Catégorie -->
+                <ng-container *ngIf="!isLoadingCategories; else loadingCategories">
+                  <ion-item>
+                    <ion-label position="stacked">Catégorie *</ion-label>
+                    <ion-select
+                      [(ngModel)]="product.category"
+                      name="category"
+                      placeholder="Sélectionnez une catégorie"
+                      interface="action-sheet"
+                      required>
+                      <ion-select-option *ngFor="let category of categories" [value]="category.id">
+                        {{ category.name }}
+                      </ion-select-option>
+                    </ion-select>
+                  </ion-item>
+                </ng-container>
+
+                <ng-template #loadingCategories>
+                  <ion-item>
+                    <ion-label>Chargement des catégories...</ion-label>
+                    <ion-spinner slot="end"></ion-spinner>
+                  </ion-item>
+                </ng-template>
+              </ion-col>
+
+              <!-- Image produit -->
+              <ion-col size="12" size-lg="4">
+                <ion-card>
+                  <ion-card-header>
+                    <ion-card-title>Image du produit</ion-card-title>
+                  </ion-card-header>
+
+                  <ion-card-content class="image-section">
+                    <!-- Aperçu -->
+                    <div class="image-preview" *ngIf="imagePreview; else noImage">
+                      <ion-img [src]="imagePreview" alt="Aperçu du produit"></ion-img>
+                    </div>
+
+                    <ng-template #noImage>
+                      <div class="no-image">
+                        <ion-icon name="image-outline" size="large"></ion-icon>
+                        <p>Aucune image sélectionnée</p>
+                      </div>
+                    </ng-template>
+
+                    <!-- Boutons -->
+                    <div class="image-actions">
+                      <ion-button expand="block" fill="outline" color="primary" (click)="openImageSource()">
+                        <ion-icon slot="start" name="camera"></ion-icon>
+                        {{ imagePreview ? 'Changer' : 'Ajouter' }} l'image
+                      </ion-button>
+
+                      <ion-button
+                        *ngIf="imagePreview"
+                        expand="block"
+                        fill="outline"
+                        color="danger"
+                        (click)="removeImage()">
+                        <ion-icon slot="start" name="trash"></ion-icon>
+                        Supprimer
+                      </ion-button>
+                    </div>
+                  </ion-card-content>
+                </ion-card>
+              </ion-col>
+            </ion-row>
+
+            <!-- 🟢 2e ligne : actions -->
+            <ion-row>
+              <ion-col size="12">
+                <div class="form-actions">
+                  <!-- ✅ BOUTON CONSULTER AJOUTÉ -->
+                  <ion-button
+                    type="button"
+                    routerLink="/admin/product-list"
+                    fill="outline"
+                    color="primary">
+                    <ion-icon slot="start" name="list"></ion-icon>
+                    Consulter les produits
+                  </ion-button>
+
+                  <div class="form-buttons-right">
+                    <ion-button
+                      type="button"
+                      routerLink="/admin/product-list"
+                      fill="outline"
+                      color="medium">
+                      Annuler
+                    </ion-button>
+
+                    <ion-button
+                      type="submit"
+                      color="primary"
+                      [disabled]="isLoading || isLoadingCategories">
+                      <ion-icon slot="start" name="save"></ion-icon>
+                      {{ isEditing ? 'Modifier' : 'Créer' }}
+                      <ion-spinner *ngIf="isLoading" name="dots"></ion-spinner>
+                    </ion-button>
+                  </div>
+                </div>
+              </ion-col>
+            </ion-row>
+
+          </ion-grid>
+        </form>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Toast -->
+  <ion-toast
+    [isOpen]="showToast"
+    [message]="toastMessage"
+    [color]="toastColor"
+    [duration]="5000"
+    (didDismiss)="showToast = false">
+  </ion-toast>
+</ion-content>
