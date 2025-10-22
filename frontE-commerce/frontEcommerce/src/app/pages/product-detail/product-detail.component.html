@@ -1,0 +1,46 @@
+<app-header></app-header>
+
+
+<ion-content class="ion-padding">
+  <div *ngIf="isLoading" class="ion-text-center">
+    <ion-spinner></ion-spinner>
+    <p>Chargement du produit...</p>
+  </div>
+
+  <div *ngIf="!isLoading && product" class="product-detail">
+    <ion-card>
+      <img [src]="product.image" [alt]="product.name" (error)="product.image='assets/img/no-image.png'" />
+      <ion-card-header>
+        <ion-card-title>{{ product.name }}</ion-card-title>
+        <ion-card-subtitle>{{ product.price }} DT</ion-card-subtitle>
+      </ion-card-header>
+
+
+
+      <ion-card-content>
+        <p>{{ product.description }}</p>
+
+        <!-- Statut stock -->
+        <ion-chip [color]="product.stock > 0 ? 'success' : 'danger'">
+          {{ product.stock > 0 ? 'En stock' : 'Rupture' }}
+        </ion-chip>
+
+        <!-- Bouton ajouter uniquement si en stock -->
+        <ion-button 
+          *ngIf="product.stock > 0" 
+          fill="solid" 
+          color="primary" 
+          (click)="addToCart(product)">
+          <ion-icon slot="start" name="cart"></ion-icon>
+          Ajouter
+        </ion-button>
+      </ion-card-content>
+
+    </ion-card>
+  </div>
+
+
+  <app-footer></app-footer>
+
+
+</ion-content>

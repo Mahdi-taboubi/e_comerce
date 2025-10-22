@@ -1,0 +1,45 @@
+<app-header></app-header>
+<ion-content class="contact-page">
+  <div class="test">
+    <div class="contact-container">
+    <h1>Contactez-nous</h1>
+    <p>Vous avez une question ou un message ? N’hésitez pas à nous écrire 💬</p>
+
+    <form (ngSubmit)="onSubmit()">
+      <ion-input
+        label="Nom complet"
+        labelPlacement="floating"
+        [(ngModel)]="contact.name"
+        name="name"
+        required
+      ></ion-input>
+
+      <ion-input
+        type="email"
+        label="Adresse e-mail"
+        labelPlacement="floating"
+        [(ngModel)]="contact.email"
+        name="email"
+        required
+      ></ion-input>
+
+      <ion-textarea
+        label="Votre message"
+        labelPlacement="floating"
+        rows="5"
+        [(ngModel)]="contact.message"
+        name="message"
+        required
+      ></ion-textarea>
+
+      <ion-button expand="block" type="submit" color="primary">
+        Envoyer le message
+      </ion-button>
+    </form>
+  </div>
+
+  </div>
+  
+  <app-footer></app-footer>
+</ion-content>
+

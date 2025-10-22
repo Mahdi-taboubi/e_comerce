@@ -1,0 +1,198 @@
+<app-header></app-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- En-tête du Dashboard -->
+  <div class="dashboard-header">
+    <div class="welcome-section">
+      <h1>Tableau de Bord Administrateur 👑</h1>
+      <p class="subtitle">Gérez votre boutique e-commerce en temps réel</p>
+    </div>
+    <div class="stats-overview">
+      <ion-chip color="primary">
+        <ion-icon name="trending-up"></ion-icon>
+        <ion-label>Performance</ion-label>
+      </ion-chip>
+      <ion-chip color="success">
+        <ion-label>En ligne</ion-label>
+      </ion-chip>
+    </div>
+  </div>
+
+  <!-- Cartes de Statistiques -->
+  <section class="stats-section">
+    <h2>Aperçu des Performances</h2>
+    <ion-grid>
+      <ion-row>
+        <ion-col size="12" size-sm="6" size-lg="3">
+          <ion-card class="stat-card">
+            <ion-card-content>
+              <div class="stat-content">
+                <div class="stat-icon primary">
+                  <ion-icon name="bag"></ion-icon>
+                </div>
+                <div class="stat-info">
+                  <h3>{{ stats.totalProducts }}</h3>
+                  <p>Produits</p>
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+
+        <ion-col size="12" size-sm="6" size-lg="3">
+          <ion-card class="stat-card">
+            <ion-card-content>
+              <div class="stat-content">
+                <div class="stat-icon secondary">
+                  <ion-icon name="cart"></ion-icon>
+                </div>
+                <div class="stat-info">
+                  <h3>{{ stats.totalOrders }}</h3>
+                  <p>Commandes</p>
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+
+        <ion-col size="12" size-sm="6" size-lg="3">
+          <ion-card class="stat-card">
+            <ion-card-content>
+              <div class="stat-content">
+                <div class="stat-icon tertiary">
+                  <ion-icon name="people"></ion-icon>
+                </div>
+                <div class="stat-info">
+                  <h3>{{ stats.totalCustomers }}</h3>
+                  <p>Clients</p>
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+
+        <ion-col size="12" size-sm="6" size-lg="3">
+          <ion-card class="stat-card">
+            <ion-card-content>
+              <div class="stat-content">
+                <div class="stat-icon success">
+                  <ion-icon name="stats-chart"></ion-icon>
+                </div>
+                <div class="stat-info">
+                  <h3>{{ formatCurrency(stats.revenue) }}</h3>
+                  <p>Chiffre d'affaires</p>
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </section>
+
+  <!-- Actions Rapides -->
+  <section class="quick-actions-section">
+    <div class="section-header">
+      <h2>Actions Rapides</h2>
+      <p>Accédez rapidement aux fonctionnalités principales</p>
+    </div>
+
+    <div *ngIf="isLoading" class="loading-spinner">
+      <ion-progress-bar type="indeterminate"></ion-progress-bar>
+      <p>Chargement du tableau de bord...</p>
+    </div>
+
+    <ion-grid *ngIf="!isLoading">
+      <ion-row>
+        <ion-col size="12" size-md="6" size-lg="4" *ngFor="let card of dashboardCards">
+          <ion-card class="action-card" [color]="card.color">
+            <ion-card-header>
+              <div class="card-header">
+                <div class="card-icon">
+                  <ion-icon [name]="card.icon"></ion-icon>
+                </div>
+                <div>
+                  <ion-card-title>{{ card.title }}</ion-card-title>
+                  <ion-card-subtitle>{{ card.stats }}</ion-card-subtitle>
+                </div>
+              </div>
+            </ion-card-header>
+            
+            <ion-card-content>
+              <p>{{ card.description }}</p>
+              <ion-button 
+                [routerLink]="card.route" 
+                fill="solid" 
+                [color]="card.color" 
+                expand="block"
+                class="action-button">
+                Accéder
+                <ion-icon slot="end" name="arrow-forward"></ion-icon>
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </section>
+
+  <!-- Commandes Récentes -->
+  <section class="recent-orders-section" *ngIf="!isLoading">
+    <div class="section-header">
+      <h2>Commandes Récentes</h2>
+      <ion-button routerLink="/admin/orders" fill="clear" size="small">
+        Voir tout
+        <ion-icon slot="end" name="arrow-forward"></ion-icon>
+      </ion-button>
+    </div>
+
+    <ion-card>
+      <ion-card-content>
+        <ion-list lines="none">
+          <ion-item *ngFor="let order of recentOrders" class="order-item">
+            <ion-thumbnail slot="start" class="order-avatar">
+              <div class="avatar-placeholder">
+                {{ order.customer.charAt(0) }}
+              </div>
+            </ion-thumbnail>
+            
+            <ion-label class="order-details">
+              <h3>Commande #{{ order.id }}</h3>
+              <p>{{ order.customer }} • {{ order.items }} article(s)</p>
+              <p class="order-date">{{ formatDate(order.date) }}</p>
+            </ion-label>
+
+            <div slot="end" class="order-meta">
+              <ion-badge [color]="getStatusColor(order.status)" class="status-badge">
+                <ion-icon [name]="getStatusIcon(order.status)"></ion-icon>
+                {{ order.status === 'completed' ? 'Complétée' : 
+                   order.status === 'pending' ? 'En attente' : 'Annulée' }}
+              </ion-badge>
+              <div class="order-amount">
+                {{ formatCurrency(order.amount) }}
+              </div>
+            </div>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+  </section>
+
+  <!-- Alertes et Notifications -->
+  <section class="alerts-section" *ngIf="!isLoading && stats.pendingOrders > 0">
+    <ion-card color="warning">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="alert-circle"></ion-icon>
+          Alertes
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>Vous avez <strong>{{ stats.pendingOrders }} commandes</strong> en attente de traitement.</p>
+        <ion-button routerLink="/admin/orders" color="warning" fill="outline">
+          Traiter les commandes
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </section>
+</ion-content>
